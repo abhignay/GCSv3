@@ -20,7 +20,7 @@ class GUI(QWidget):
 
         # timer 
         self.timer = QtCore.QTimer()  # type: ignore
-        self.timer.setInterval(150)
+        self.timer.setInterval(200)
 
         # updates data in every 60 milliseconds
         self.timer.timeout.connect(self.break_data)
@@ -355,14 +355,14 @@ class GUI(QWidget):
         eventsLbl.setStyleSheet("background-color: #00FFFFFF")
 
         # calibration state stuff
-        senScalibLbl = QLabel('0   Sensor Calibration:', self) 
+        senScalibLbl = QLabel('0    Sens Calibration:', self) 
         senScalibLbl.setFont(QFont('default', 12))
         senScalibLbl.move(1665, 260)
         senScalibLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.senScalib = QLabel('Complete', self) 
+        self.senScalib = QLabel('Incomplete', self) 
         self.senScalib.setFont(QFont('default', 12))
-        self.senScalib.move(1835, 260)
+        self.senScalib.move(1825, 260)
         self.senScalib.setStyleSheet("background-color: #00FFFFFF")
 
         # vane deflection  stuuff
@@ -371,9 +371,9 @@ class GUI(QWidget):
         vaneDeflLLbl.move(1665, 290)
         vaneDeflLLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.vandeDefl = QLabel('Complete', self) 
+        self.vandeDefl = QLabel('Incomplete', self) 
         self.vandeDefl.setFont(QFont('default', 12))
-        self.vandeDefl.move(1835, 290)
+        self.vandeDefl.move(1825, 290)
         self.vandeDefl.setStyleSheet("background-color: #00FFFFFF")
 
         # iDLE  stuuff
@@ -382,9 +382,9 @@ class GUI(QWidget):
         idleLbl.move(1665, 320)
         idleLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.idleLbl = QLabel('Complete', self) 
+        self.idleLbl = QLabel('Incomplete', self) 
         self.idleLbl.setFont(QFont('default', 12))
-        self.idleLbl.move(1835, 320)
+        self.idleLbl.move(1825, 320)
         self.idleLbl.setStyleSheet("background-color: #00FFFFFF")
 
         # liftoff  stuuff
@@ -393,9 +393,9 @@ class GUI(QWidget):
         liftoffLbl.move(1665, 350)
         liftoffLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.liftoff = QLabel('Complete', self) 
+        self.liftoff = QLabel('Incomplete', self) 
         self.liftoff.setFont(QFont('default', 12))
-        self.liftoff.move(1835, 350)
+        self.liftoff.move(1825, 350)
         self.liftoff.setStyleSheet("background-color: #00FFFFFF")
 
         # hovering  stuuff
@@ -404,9 +404,9 @@ class GUI(QWidget):
         hoveringLbl.move(1665, 380)
         hoveringLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.hovering = QLabel('Complete', self) 
+        self.hovering = QLabel('Incomplete', self) 
         self.hovering.setFont(QFont('default', 12))
-        self.hovering.move(1835, 380)
+        self.hovering.move(1825, 380)
         self.hovering.setStyleSheet("background-color: #00FFFFFF")
 
         # divert  stuuff
@@ -415,9 +415,9 @@ class GUI(QWidget):
         hoveringLbl.move(1665, 410)
         hoveringLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.hovering = QLabel('Complete', self) 
+        self.hovering = QLabel('Incomplete', self) 
         self.hovering.setFont(QFont('default', 12))
-        self.hovering.move(1835, 410)
+        self.hovering.move(1825, 410)
         self.hovering.setStyleSheet("background-color: #00FFFFFF")
 
         # landing  stuuff
@@ -426,20 +426,20 @@ class GUI(QWidget):
         autoLandLbl.move(1665, 440)
         autoLandLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.autoLand = QLabel('Complete', self) 
+        self.autoLand = QLabel('Incomplete', self) 
         self.autoLand.setFont(QFont('default', 12))
-        self.autoLand.move(1835, 440)
+        self.autoLand.move(1825, 440)
         self.autoLand.setStyleSheet("background-color: #00FFFFFF")
 
         # data Dump  stuuff
         dumpDataLbl = QLabel('7        Data Dump:', self) 
-        dumpDataLbl.setFont(QFont('default', 12))
+        dumpDataLbl.setFont(QFont('Incomplete', 12))
         dumpDataLbl.move(1665, 470)
         dumpDataLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.dumpData = QLabel('Complete', self) 
+        self.dumpData = QLabel('Incomplete', self) 
         self.dumpData.setFont(QFont('default', 12))
-        self.dumpData.move(1835, 470)
+        self.dumpData.move(1825, 470)
         self.dumpData.setStyleSheet("background-color: #00FFFFFF")
 
     def tvcData(self):
@@ -456,7 +456,7 @@ class GUI(QWidget):
         tvcStatuslabel.move(1738, 854)
         tvcStatuslabel.setStyleSheet("background-color: #00FFFFFF")
 
-        self.tvcStatus = QLabel("Active", self)
+        self.tvcStatus = QLabel("Inactive", self)
         self.tvcStatus.setFont(QFont('default', 12))
         self.tvcStatus.move(1795, 854)
         self.tvcStatus.setStyleSheet("background-color: #00FFFFFF")
@@ -566,14 +566,14 @@ class GUI(QWidget):
         batVoltlbl.move(1670, 113)
         batVoltlbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.batVolt = QLabel("00.00", self)
+        self.batVolt = QLabel("00.0", self)
         self.batVolt.setFont(QFont('default', 11))
         self.batVolt.move(1730, 113)
         self.batVolt.setStyleSheet("background-color: #00FFFFFF")
 
         voltageUnitlbl = QLabel('V', self) 
         voltageUnitlbl.setFont(QFont('default', 11))
-        voltageUnitlbl.move(1760, 113)
+        voltageUnitlbl.move(1764, 113)
         voltageUnitlbl.setStyleSheet("background-color: #00FFFFFF")
 
         tempLbl = QLabel('Temp:', self) 
@@ -581,9 +581,9 @@ class GUI(QWidget):
         tempLbl.move(1670, 136)
         tempLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.sysTemp = QLabel("00.000", self)
+        self.sysTemp = QLabel("00.00", self)
         self.sysTemp.setFont(QFont('default', 11))
-        self.sysTemp.move(1710, 136)
+        self.sysTemp.move(1716, 136)
         self.sysTemp.setStyleSheet("background-color: #00FFFFFF")
 
         tempunitLbl = QLabel('°C', self) 
@@ -591,24 +591,24 @@ class GUI(QWidget):
         tempunitLbl.move(1757, 136)
         tempunitLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        vehMass = QLabel('Mass: 0.9kg', self) 
+        vehMass = QLabel('Mass: 1.4kg', self) 
         vehMass.setFont(QFont('default', 11))
         vehMass.move(1670, 159)
         vehMass.setStyleSheet("background-color: #00FFFFFF")
 
         tlmSignalbl = QLabel('Signal:', self) 
         tlmSignalbl.setFont(QFont('default', 11))
-        tlmSignalbl.move(1784, 90)
+        tlmSignalbl.move(1782, 90)
         tlmSignalbl.setStyleSheet("background-color: #00FFFFFF")
 
         self.tlmSignal = QLabel("-00.00", self)
         self.tlmSignal.setFont(QFont('default', 11))
-        self.tlmSignal.move(1835, 90)
+        self.tlmSignal.move(1831, 90)
         self.tlmSignal.setStyleSheet("background-color: #00FFFFFF")
 
         tlmSigunitLbl = QLabel('dBm', self) 
         tlmSigunitLbl.setFont(QFont('default', 11))
-        tlmSigunitLbl.move(1862, 90)
+        tlmSigunitLbl.move(1876, 90)
         tlmSigunitLbl.setStyleSheet("background-color: #00FFFFFF")
 
         sivLabel = QLabel('Sats:', self) 
@@ -633,7 +633,7 @@ class GUI(QWidget):
 
         posUncunitLbl = QLabel('m', self) 
         posUncunitLbl.setFont(QFont('default', 11))
-        posUncunitLbl.move(1884, 136)
+        posUncunitLbl.move(1890, 136)
         posUncunitLbl.setStyleSheet("background-color: #00FFFFFF")
 
         velUnclbl = QLabel('Vel Unc:', self) 
@@ -652,9 +652,9 @@ class GUI(QWidget):
         velUncunitLbl.setStyleSheet("background-color: #00FFFFFF")
 
     def controlBoxLabels(self):
-        edfControllbl = QLabel('EDF Controls', self) 
+        edfControllbl = QLabel('Motor Controls', self) 
         edfControllbl.setFont(QFont('default', 17))
-        edfControllbl.move(655, 275)
+        edfControllbl.move(650, 275)
         edfControllbl.setStyleSheet("background-color: #00FFFFFF")
 
         camControllbl = QLabel('Cameras', self) 
@@ -698,7 +698,7 @@ class GUI(QWidget):
         edfHighThrustButton.resize(245, 60)
         edfHighThrustButton.move(597,344)
 
-        edfIDLEButton = QPushButton('Motors COOLDOWN', self)
+        edfIDLEButton = QPushButton('Motors 20%', self)
         edfIDLEButton.setFont(QFont("Futura", 16))
         edfIDLEButton.setStyleSheet("background-color: #87CEFA")
         edfIDLEButton.resize(245, 60)
@@ -755,7 +755,7 @@ class GUI(QWidget):
         tvcTestButton.resize(245, 80)
         tvcTestButton.move(875,660)
 
-        edfTestButton = QPushButton('EDF Test', self)
+        edfTestButton = QPushButton('Motor Test', self)
         edfTestButton.setFont(QFont("Futura", 16))
         edfTestButton.setStyleSheet("background-color: #FF5F1F")
         edfTestButton.resize(245, 80)
@@ -839,7 +839,7 @@ class GUI(QWidget):
         self.oriX_Graph.setLabel('left', 'degrees', **styles)
         self.oriX_Graph.setLabel('bottom', 'Time (sec)', **styles)
 
-        self.oriX_val = [randint(-10,1000) for _ in range(100)]
+        self.oriX_val = [0 for _ in range(100)]
 
         self.oriX_graphLine = self.oriX_Graph.plot(time, self.oriX_val)
 
@@ -851,7 +851,7 @@ class GUI(QWidget):
         self.oriY_Graph.setLabel('bottom', 'Time (sec)', **styles)
 
         # we do this for every graph, 100 points for time and 100 random points for the actual value
-        self.oriY_val = [randint(-10,1000) for _ in range(100)]
+        self.oriY_val = [0 for _ in range(100)]
 
         # plot the altitude value and time
         self.oriY_graphLine = self.oriY_Graph.plot(time, self.oriY_val)
@@ -863,7 +863,7 @@ class GUI(QWidget):
         self.oriZ_Graph.setLabel('left', 'degrees', **styles)
         self.oriZ_Graph.setLabel('bottom', 'Time (sec)', **styles)
 
-        self.oriZ_val = [randint(-100,1000) for _ in range(100)]
+        self.oriZ_val = [0 for _ in range(100)]
 
         self.oriZ_graphLine = self.oriZ_Graph.plot(time, self.oriZ_val)
 
@@ -874,7 +874,7 @@ class GUI(QWidget):
         self.altitudeGraph.setLabel('left', 'm (AGL)', **styles)
         self.altitudeGraph.setLabel('bottom', 'Time (sec)', **styles)
 
-        self.alt_val = [randint(-100,1000) for _ in range(100)]# type: ignore
+        self.alt_val = [0 for x in range(100)]# type: ignore
 
         self.altitue_graphLine = self.altitudeGraph.plot(time, self.alt_val)
 
@@ -885,7 +885,7 @@ class GUI(QWidget):
         self.throttle_Graph.setLabel('left', 'Percent', **styles)
         self.throttle_Graph.setLabel('bottom', 'Time (sec)', **styles)
 
-        self.throttleVal = [randint(1,100) for _ in range(100)]
+        self.throttleVal = [0 for _ in range(100)]
 
         self.throttle_line = self.throttle_Graph.plot(time, self.throttleVal)
 
@@ -896,9 +896,9 @@ class GUI(QWidget):
         self.gyros_graph.setLabel('left', 'rad/s', **styles)
         self.gyros_graph.setLabel('bottom', 'Time (sec)', **styles)
 
-        self.gXVal = [randint(-100,1000) for _ in range(100)]
-        self.gYVal = [randint(-100,1000) for _ in range(100)]
-        self.gZVal = [randint(-100,1000) for _ in range(100)]
+        self.gXVal = [0 for _ in range(100)]
+        self.gYVal = [0 for _ in range(100)]
+        self.gZVal = [0 for _ in range(100)]
 
         self.gXLine = self.gyros_graph.plot(time, self.gXVal, pen='r')
         self.gYLine = self.gyros_graph.plot(time, self.gYVal, pen='b')
@@ -911,7 +911,7 @@ class GUI(QWidget):
         self.velGraph.setLabel('left', 'm/s', **styles)
         self.velGraph.setLabel('bottom', 'Time (sec)', **styles)
 
-        self.velVal = [randint(-10,10) for _ in range(100)]
+        self.velVal = [0 for _ in range(100)]
 
         self.velocityLine = self.velGraph.plot(time, self.velVal)
 
@@ -922,7 +922,7 @@ class GUI(QWidget):
         self.positionGraph.setLabel('left', 'm', **styles)
         self.positionGraph.setLabel('bottom', 'Time (sec)', **styles)
 
-        self.posVal = [randint(-10,10) for _ in range(100)]
+        self.posVal = [0 for _ in range(100)]
 
         self.posLine = self.positionGraph.plot(time, self.posVal)
 
@@ -937,11 +937,12 @@ class GUI(QWidget):
         # split data
         allData = str(allData)
         
-        # your data should be printed to the serial monitor in this order (separated by commas) acc X, acc Y, acc Z, gyro X, gyro Y, gyro Z, temp, baro alt, pyro 1 state, pyro 2 state, gps fix, kalman position X, kalman position Y, kalman pos Z, battery volt, vel x, vel y, vel z, ori x, ori y, ori z, baro pressure, lidar altitude, pyro 2 state, gps siv, inertia pos x, intertial pos y, interial pos z, system state, watchdog, on time, flight time, tlm rate, tlm signal, position uncertainity, vel uncertainity, tvc status, tvc x+, tvc y+, tvc x-, tvcy-
-        # print each data packet in one line (use Serial.print(); for everything except the last value)
+        # your data should be printed to the serial monitor in this order (separated by comma and a space i.e. -  ", "):
+        # acc X, acc Y, acc Z, gyro X, gyro Y, gyro Z, vel x, vel y, vel z, ori x, ori y, ori z, baro alt, baro pressure, 
+        # baro temp, lidar altitude, pyro 1 state, pyro 2 state, gps fix, gps siv, position uncertainity, vel uncertainity, 
+        # tvc x+, tvc x-, tvc y+, tvc y-, tvc status, tlm signal, system state, watchdog, on time, flight time, tlm rate, esc throttle
 
-        self.accX, self.accY, self.accZ, self.gyroX, self.gyroY, self.gyroZ, self.baroTemp, self.baroAlt, self.py1State, self.gpsFix, self.kposX, self.kposY, self.kposZ, self.realbatVolt, self.velX, self.velY, self.velZ, self.oriX, self.oriX, self.oriY, self.oriZ, self.baroPres, self.lidarAlt, self.py2State, self.gpsSats, self.iposX, self.iposY, self.iposZ, self.realsysState, self.WDT, self.VOT, self.MET, self.tlmRte, self.tlmSig, self.realPosUnc, self.realVelUnc, self.throttle, self.realtvcStatus, self.tvcXpos, self.tvcYpos, self.tvcXneg, self.tvcYneg   = allData.split(',')  # type: ignore
-
+        self.accX, self.accY, self.accZ, self.gyroX, self.gyroY, self.gyroZ, self.velX, self.velY, self.velZ, self.oriX, self.oriY, self.oriZ, self.baroAlt, self.baroPres, self.sysTemp, self.lidarAlt, self.py1State, self.py2State, self.gpsFix, self.gpsSats, self.realPosUnc, self.realVelUnc, self.tvcXpos, self.tvcYpos, self.tvcXneg, self.tvcYneg, self.realtvcStatus, self.tlmSig, self.realsysState, self.WDT, self.VOT, self.MET, self.tlmRte, self.throttle = allData.split(', ')  # type: ignore
 
 ##################################################################### Telemetry Data Update ######################################################################################
 
@@ -991,7 +992,7 @@ class GUI(QWidget):
 
         # SIV plot
         self.posVal = self.posVal[1:]  # type: ignore # Remove the first
-        self.posVal.append(float(self.kposX))  # type: ignore
+        self.posVal.append(float(self.lidarAlt))  # type: ignore
         self.posLine.setData(self.posVal)  # Update the data.
 
     def update_tlmText_data(self):
@@ -1070,7 +1071,7 @@ class GUI(QWidget):
 ##################################################################### End of GUI Class ######################################################################################
 
 
-ser = serial.Serial('COM4') # replace with your COM port
+ser = serial.Serial('/dev/ttyACM0') # replace with your COM port
 
 # style, font and colors for all the plots
 pg.setConfigOption('background', 'white')
