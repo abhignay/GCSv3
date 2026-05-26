@@ -581,10 +581,10 @@ class GUI(QWidget):
         tempLbl.move(1670, 136)
         tempLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.sysTemp = QLabel("00.00", self)
-        self.sysTemp.setFont(QFont('default', 11))
-        self.sysTemp.move(1716, 136)
-        self.sysTemp.setStyleSheet("background-color: #00FFFFFF")
+        self.Temp = QLabel("00.00", self)
+        self.Temp.setFont(QFont('default', 11))
+        self.Temp.move(1716, 136)
+        self.Temp.setStyleSheet("background-color: #00FFFFFF")
 
         tempunitLbl = QLabel('°C', self) 
         tempunitLbl.setFont(QFont('default', 11))
@@ -616,7 +616,7 @@ class GUI(QWidget):
         sivLabel.move(1784, 113)
         sivLabel.setStyleSheet("background-color: #00FFFFFF")
 
-        self.sats = QLabel("000", self)
+        self.sats = QLabel("00.0", self)
         self.sats.setFont(QFont('default', 11))
         self.sats.move(1822, 113)
         self.sats.setStyleSheet("background-color: #00FFFFFF")
@@ -938,12 +938,13 @@ class GUI(QWidget):
         allData = str(allData)
         
         # your data should be printed to the serial monitor in this order (separated by comma and a space i.e. -  ", "):
-        # acc X, acc Y, acc Z, gyro X, gyro Y, gyro Z, vel x, vel y, vel z, ori x, ori y, ori z, baro alt, baro pressure, 
-        # baro temp, lidar altitude, pyro 1 state, pyro 2 state, gps fix, gps siv, position uncertainity, vel uncertainity, 
-        # tvc x+, tvc x-, tvc y+, tvc y-, tvc status, tlm signal, system state, watchdog, on time, flight time, tlm rate, esc throttle
-
-        self.accX, self.accY, self.accZ, self.gyroX, self.gyroY, self.gyroZ, self.velX, self.velY, self.velZ, self.oriX, self.oriY, self.oriZ, self.baroAlt, self.baroPres, self.sysTemp, self.lidarAlt, self.py1State, self.py2State, self.gpsFix, self.gpsSats, self.realPosUnc, self.realVelUnc, self.tvcXpos, self.tvcYpos, self.tvcXneg, self.tvcYneg, self.realtvcStatus, self.tlmSig, self.realsysState, self.WDT, self.VOT, self.MET, self.tlmRte, self.throttle = allData.split(', ')  # type: ignore
-
+        # acc X, acc Y, acc Z, gyro X, gyro Y, gyro Z, vel x, vel y, vel z, ori x, ori y, ori z, position x, gps fix, gps siv, 
+        # position uncertainity, vel uncertainity, baro alt, baro pressure, baro temp, lidar altitude, pyro 1 state, pyro 2 state,
+        # VOT, MET, tvc x+, tvc x-, tvc y+, tvc y-, tvc status, esc throttle, tlm signal, system state, batVolt
+        try:
+            self.accX, self.accY, self.accZ, self.gyroX, self.gyroY, self.gyroZ, self.velX, self.velY, self.velZ, self.oriX, self.oriY, self.oriZ, self.posX, self.gpsFix, self.gpsSats, self.realPosUnc, self.realVelUnc, self.baroAlt, self.baroPres, self.sysTemp, self.lidarAlt ,self.py1State, self.py2State, self.VOT, self.MET, self.tvcXpos, self.tvcYpos, self.tvcXneg, self.tvcYneg, self.realtvcStatus, self.throttle, self.tlmSig, self.realsysState, self.batVolt  = allData.split(', ')  # type: ignore
+        except ValueError:
+            print("Packet Lost")
 ##################################################################### Telemetry Data Update ######################################################################################
 
     def update_plot_data(self):
@@ -1006,14 +1007,14 @@ class GUI(QWidget):
         self.RealOnTime.setText(str(self.VOT))
         self.ActualFltTime.setText(str(self.MET))
 
-        self.watchDogTimer.setText(str(self.WDT))
-        self.tlmRate.setText(str(self.tlmRte))
+        self.watchDogTimer.setText(str(0))
+        self.tlmRate.setText(str(5))
 
         # state box other stuff
 
         self.state.setText(str(self.realsysState))
-        self.batVolt.setText(str(self.realbatVolt))
-        self.sysTemp.setText(str(self.baroTemp))
+        # self.batVolt.setText(str(self.realbatVolt))
+        self.Temp.setText(str(self.sysTemp))
         self.tlmSignal.setText(str(self.tlmSig))
         self.sats.setText(str(self.gpsSats))
         self.posUnc.setText(str(self.realPosUnc))
@@ -1030,14 +1031,14 @@ class GUI(QWidget):
         # all tlm box data
         # aX: aY: aZ: gX: gY: gZ: vX: vY: vZ: SIV: lat: lon: alt:
         self.imuRawDataPt1.setText('  ' + str(self.accX) + ' \n ' + str(self.accY) + ' \n ' + str(self.accZ) + ' \n ' + str(self.gyroX) + ' \n ' + str(self.gyroY) + ' \n ' + 
-                                  str(self.gyroZ) + ' \n ' + str(self.baroTemp) + ' \n ' + str(self.baroAlt) + ' \n ' + str(self.py1State) + ' \n ' +
-                                  str(self.gpsFix) + ' \n ' + str(self.kposX) + ' \n ' + str(self.kposY) + ' \n ' + str(self.kposZ) + ' \n ' + str(self.realbatVolt))
+                                  str(self.gyroZ) + ' \n ' + str(self.sysTemp) + ' \n ' + str(self.baroAlt) + ' \n ' + str(self.py1State) + ' \n ' +
+                                  str(self.gpsFix) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(0))
 
 
         # GPSVelX: GPSVelY: GPSVelZ:
         self.imuRawDataPt2.setText('  ' + str(self.velX) + ' \n ' + str(self.velY) + ' \n ' + str(self.velZ) + ' \n ' + str(self.oriX) + ' \n ' + str(self.oriY) + ' \n ' + 
                                   str(self.oriZ) + ' \n ' + str(self.baroPres) + ' \n ' + str(self.lidarAlt) + ' \n ' + str(self.py2State) + ' \n ' +
-                                  str(self.gpsSats) + ' \n ' + str(self.iposX) + ' \n ' + str(self.iposY) + ' \n ' + str(self.iposZ) + ' \n ' + str(self.realsysState))
+                                  str(self.gpsSats) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(self.realsysState))
 
 
     def state_Box(self):
