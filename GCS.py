@@ -27,6 +27,7 @@ class GUI(QWidget):
         self.timer.timeout.connect(self.update_plot_data)
         self.timer.timeout.connect(self.update_tlmText_data)
         self.timer.timeout.connect(self.state_Box)
+        self.timer.timeout.connect(self.packetLoss)
         self.timer.start()
         
     def window_setup(self):
@@ -78,34 +79,34 @@ class GUI(QWidget):
         tvcBox.resize(260, 201) 
 
         # box for all raw data
-        rawTlmBox = QLabel('   ', self) # nothing 
-        rawTlmBox.move(5, 185)
-        rawTlmBox.setStyleSheet( "background-color: #FFFFFF;"
+        self.rawTlmBox = QLabel('   ', self) # nothing 
+        self.rawTlmBox.move(5, 185)
+        self.rawTlmBox.setStyleSheet( "background-color: #FFFFFF;"
                                     "border-style: solid;"
                                     "border-width: 1px;"
                                     "border-color: #000000;"
                                     "border-radius :5px")
-        rawTlmBox.resize(324, 305) 
+        self.rawTlmBox.resize(324, 305) 
 
         # box for general vehile state
-        timeDataBox = QLabel('   ', self) # nothing 
-        timeDataBox.move(5, 10)
-        timeDataBox.setStyleSheet( "background-color: #FFFFFF;"
+        self.timeDataBox = QLabel('   ', self) # nothing 
+        self.timeDataBox.move(5, 10)
+        self.timeDataBox.setStyleSheet( "background-color: #FFFFFF;"
                                     "border-style: solid;"
                                     "border-width: 1px;"
                                     "border-color: #000000;"
                                     "border-radius :5px")
-        timeDataBox.resize(324, 170)
+        self.timeDataBox.resize(324, 170)
 
         # box for general vehile state
-        stateDataBox = QLabel('   ', self) # nothing 
-        stateDataBox.move(1655, 10)
-        stateDataBox.setStyleSheet( "background-color: #FFFFFF;"
+        self.stateDataBox = QLabel('   ', self) # nothing 
+        self.stateDataBox.move(1655, 10)
+        self.stateDataBox.setStyleSheet( "background-color: #FFFFFF;"
                                     "border-style: solid;"
                                     "border-width: 1px;"
                                     "border-color: #000000;"
                                     "border-radius :5px")
-        stateDataBox.resize(260, 185)
+        self.stateDataBox.resize(260, 185)
 
     def graph_boxes(self):
 
@@ -692,136 +693,384 @@ class GUI(QWidget):
     
     def transmitPushButtons(self):
         # edf buttons
-        edfHighThrustButton = QPushButton('Motors 70%', self)
-        edfHighThrustButton.setFont(QFont("Futura", 16))
-        edfHighThrustButton.setStyleSheet("background-color: #FFA500")
-        edfHighThrustButton.resize(245, 60)
-        edfHighThrustButton.move(597,344)
 
-        edfIDLEButton = QPushButton('Motors 20%', self)
-        edfIDLEButton.setFont(QFont("Futura", 16))
-        edfIDLEButton.setStyleSheet("background-color: #87CEFA")
-        edfIDLEButton.resize(245, 60)
-        edfIDLEButton.move(597,410)
+        # 70% thrust
+        self.HighThrustButton = QPushButton('Motors 70%', self)
+        self.HighThrustButton.setFont(QFont("Futura", 16))
+        self.HighThrustButton.setStyleSheet("background-color: #FFA500")
+        self.HighThrustButton.resize(245, 60)
+        self.HighThrustButton.move(597,344)
 
-        edfShutdownButton = QPushButton('Motors SHUTDOWN', self)
-        edfShutdownButton.setFont(QFont("Futura", 16))
-        edfShutdownButton.setStyleSheet("background-color: #0BDA51")
-        edfShutdownButton.resize(245, 60)
-        edfShutdownButton.move(597,476)
+        self.HighThrustButton.clicked.connect(self.sendHighThrustSig)
 
+        # 20% thrust
+        self.IDLEButton = QPushButton('Motors 20%', self)
+        self.IDLEButton.setFont(QFont("Futura", 16))
+        self.IDLEButton.setStyleSheet("background-color: #87CEFA")
+        self.IDLEButton.resize(245, 60)
+        self.IDLEButton.move(597,410)
+
+        self.IDLEButton.clicked.connect(self.sendIDLESig)
+
+        # shutdown motors 0% thrust
+        self.ShutdownButton = QPushButton('Motors SHUTDOWN', self)
+        self.ShutdownButton.setFont(QFont("Futura", 16))
+        self.ShutdownButton.setStyleSheet("background-color: #0BDA51")
+        self.ShutdownButton.resize(245, 60)
+        self.ShutdownButton.move(597,476)
+
+        self.ShutdownButton.clicked.connect(self.sendShutdownSig)
+        
         # camera buttons
-        cameraOnButton = QPushButton('CAMERA ON', self)
-        cameraOnButton.setFont(QFont("Futura", 16))
-        cameraOnButton.setStyleSheet("background-color: #39FF14")
-        cameraOnButton.resize(245, 80)
-        cameraOnButton.move(597,660)
 
-        cameraOffButton = QPushButton('CAMERA OFF', self)
-        cameraOffButton.setFont(QFont("Futura", 16))
-        cameraOffButton.setStyleSheet("background-color: #7CB9E8")
-        cameraOffButton.resize(245, 80)
-        cameraOffButton.move(597,750)
+        # camera on
+        self.cameraOnButton = QPushButton('CAMERA ON', self)
+        self.cameraOnButton.setFont(QFont("Futura", 16))
+        self.cameraOnButton.setStyleSheet("background-color: #39FF14")
+        self.cameraOnButton.resize(245, 80)
+        self.cameraOnButton.move(597,660)
+
+        self.cameraOnButton.clicked.connect(self.sendCamONsig)
+
+        # camera off
+        self.cameraOffButton = QPushButton('CAMERA OFF', self)
+        self.cameraOffButton.setFont(QFont("Futura", 16))
+        self.cameraOffButton.setStyleSheet("background-color: #7CB9E8")
+        self.cameraOffButton.resize(245, 80)
+        self.cameraOffButton.move(597,750)
+
+        self.cameraOffButton.clicked.connect(self.sendCamOFFsig)
 
         # sensor calibrayshun buttons
-        calibAccelButton = QPushButton('Calibrate Accels', self)
-        calibAccelButton.setFont(QFont("Futura", 16))
-        calibAccelButton.setStyleSheet("background-color: #00BFFF")
-        calibAccelButton.resize(245, 45)
-        calibAccelButton.move(878,345)
 
-        calibGyroButton = QPushButton('Calibrate Gyros', self)
-        calibGyroButton.setFont(QFont("Futura", 16))
-        calibGyroButton.setStyleSheet("background-color: #00BFFF")
-        calibGyroButton.resize(245, 45)
-        calibGyroButton.move(878,395)
+        # accel calib
+        self.calibAccelButton = QPushButton('Calibrate Accels', self)
+        self.calibAccelButton.setFont(QFont("Futura", 16))
+        self.calibAccelButton.setStyleSheet("background-color: #00BFFF")
+        self.calibAccelButton.resize(245, 45)
+        self.calibAccelButton.move(878,345)
 
-        calibBaroButton = QPushButton('Calibrate Baro', self)
-        calibBaroButton.setFont(QFont("Futura", 16))
-        calibBaroButton.setStyleSheet("background-color: #00BFFF")
-        calibBaroButton.resize(245, 45)
-        calibBaroButton.move(878,445)
+        self.calibAccelButton.clicked.connect(self.sendCalibAccelSig)
 
-        calibLidarButton = QPushButton('Calibrate LiDAR', self)
-        calibLidarButton.setFont(QFont("Futura", 16))
-        calibLidarButton.setStyleSheet("background-color: #00BFFF")
-        calibLidarButton.resize(245, 45)
-        calibLidarButton.move(878,495)
+        #gyro calib
+        self.calibGyroButton = QPushButton('Calibrate Gyros', self)
+        self.calibGyroButton.setFont(QFont("Futura", 16))
+        self.calibGyroButton.setStyleSheet("background-color: #00BFFF")
+        self.calibGyroButton.resize(245, 45)
+        self.calibGyroButton.move(878,395)
+
+        self.calibGyroButton.clicked.connect(self.sendCalibGyroSig)
+
+        # baro calib
+        self.calibBaroButton = QPushButton('Calibrate Baro', self)
+        self.calibBaroButton.setFont(QFont("Futura", 16))
+        self.calibBaroButton.setStyleSheet("background-color: #00BFFF")
+        self.calibBaroButton.resize(245, 45)
+        self.calibBaroButton.move(878,445)
+
+        self.calibBaroButton.clicked.connect(self.sendCalibBaroSig)
+
+        # lidar calib
+        self.calibLidarButton = QPushButton('Calibrate LiDAR', self)
+        self.calibLidarButton.setFont(QFont("Futura", 16))
+        self.calibLidarButton.setStyleSheet("background-color: #00BFFF")
+        self.calibLidarButton.resize(245, 45)
+        self.calibLidarButton.move(878,495)
+
+        self.calibLidarButton.clicked.connect(self.sendCalibLidarSig)
 
         # vehicle test buttons
-        tvcTestButton = QPushButton('TVC Test', self)
-        tvcTestButton.setFont(QFont("Futura", 16))
-        tvcTestButton.setStyleSheet("background-color: #FFC000")
-        tvcTestButton.resize(245, 80)
-        tvcTestButton.move(875,660)
 
-        edfTestButton = QPushButton('Motor Test', self)
-        edfTestButton.setFont(QFont("Futura", 16))
-        edfTestButton.setStyleSheet("background-color: #FF5F1F")
-        edfTestButton.resize(245, 80)
-        edfTestButton.move(875,750)
+        # tvc testing
+        self.tvcTestButton = QPushButton('TVC Test', self)
+        self.tvcTestButton.setFont(QFont("Futura", 16))
+        self.tvcTestButton.setStyleSheet("background-color: #FFC000")
+        self.tvcTestButton.resize(245, 80)
+        self.tvcTestButton.move(875,660)
+
+        self.tvcTestButton.clicked.connect(self.sendtvcTestSig)
+
+        # motor testing
+        self.motorTestButton = QPushButton('Motor Test', self)
+        self.motorTestButton.setFont(QFont("Futura", 16))
+        self.motorTestButton.setStyleSheet("background-color: #FF5F1F")
+        self.motorTestButton.resize(245, 80)
+        self.motorTestButton.move(875,750)
+
+        self.motorTestButton.clicked.connect(self.sendMotorTestSig)
 
         # servo control buttons
-        lockServoButton = QPushButton('Lock Servos', self)
-        lockServoButton.setFont(QFont("Futura", 16))
-        lockServoButton.setStyleSheet("background-color: #7FFF00")
-        lockServoButton.resize(245, 55)
-        lockServoButton.move(1150,340)
 
-        unlockServoButton = QPushButton('Unlock Servos', self)
-        unlockServoButton.setFont(QFont("Futura", 16))
-        unlockServoButton.setStyleSheet("background-color: #EC5800")
-        unlockServoButton.resize(245, 55)
-        unlockServoButton.move(1150,400)
+        ############################### lock servo
+        self.lockServoButton = QPushButton('Lock Servos', self)
+        self.lockServoButton.setFont(QFont("Futura", 16))
+        self.lockServoButton.setStyleSheet("background-color: #7FFF00")
+        self.lockServoButton.resize(245, 55)
+        self.lockServoButton.move(1150,340)
 
-        minusOneDegButton = QPushButton('-1°', self)
-        minusOneDegButton.setFont(QFont("Futura", 16))
-        minusOneDegButton.setStyleSheet("background-color: #3E8EDE")
-        minusOneDegButton.resize(118, 40)
-        minusOneDegButton.move(1150,462)
+        self.lockServoButton.clicked.connect(self.sendLockServSig)
 
-        plusOneDegButton = QPushButton('+1°', self)
-        plusOneDegButton.setFont(QFont("Futura", 16))
-        plusOneDegButton.setStyleSheet("background-color: #2774AE")
-        plusOneDegButton.resize(118, 40)
-        plusOneDegButton.move(1275,462)
+        
+        ############################### unlock servo
+        self.unlockServoButton = QPushButton('Unlock Servos', self)
+        self.unlockServoButton.setFont(QFont("Futura", 16))
+        self.unlockServoButton.setStyleSheet("background-color: #EC5800")
+        self.unlockServoButton.resize(245, 55)
+        self.unlockServoButton.move(1150,400)
 
-        minusTwoDegButton = QPushButton('-2°', self)
-        minusTwoDegButton.setFont(QFont("Futura", 16))
-        minusTwoDegButton.setStyleSheet("background-color: #3E8EDE")
-        minusTwoDegButton.resize(118, 40)
-        minusTwoDegButton.move(1150,510)
+        self.unlockServoButton.clicked.connect(self.sendUnlockServSig)
 
-        plusTwoDegButton = QPushButton('+2°', self)
-        plusTwoDegButton.setFont(QFont("Futura", 16))
-        plusTwoDegButton.setStyleSheet("background-color: #2774AE")
-        plusTwoDegButton.resize(118, 40)
-        plusTwoDegButton.move(1275,510)
 
-        minusThreeDegButton = QPushButton('-3°', self)
-        minusThreeDegButton.setFont(QFont("Futura", 16))
-        minusThreeDegButton.setStyleSheet("background-color: #3E8EDE")
-        minusThreeDegButton.resize(118, 40)
-        minusThreeDegButton.move(1150,560)
+        ############################### -1 degree
+        self.minusOneDegButton = QPushButton('-1°', self)
+        self.minusOneDegButton.setFont(QFont("Futura", 16))
+        self.minusOneDegButton.setStyleSheet("background-color: #3E8EDE")
+        self.minusOneDegButton.resize(118, 40)
+        self.minusOneDegButton.move(1150,462)
 
-        plusThreeDegButton = QPushButton('+3°', self)
-        plusThreeDegButton.setFont(QFont("Futura", 16))
-        plusThreeDegButton.setStyleSheet("background-color: #2774AE")
-        plusThreeDegButton.resize(118, 40)
-        plusThreeDegButton.move(1275,560)
+        self.minusOneDegButton.clicked.connect(self.sendNeg1DegreeSig)
+
+        
+
+        ############################### +1 degree
+        self.plusOneDegButton = QPushButton('+1°', self)
+        self.plusOneDegButton.setFont(QFont("Futura", 16))
+        self.plusOneDegButton.setStyleSheet("background-color: #2774AE")
+        self.plusOneDegButton.resize(118, 40)
+        self.plusOneDegButton.move(1275,462)
+
+        self.plusOneDegButton.clicked.connect(self.sendPos1DegreeSig)
+
+
+
+        ############################### -2 degree
+        self.minusTwoDegButton = QPushButton('-2°', self)
+        self.minusTwoDegButton.setFont(QFont("Futura", 16))
+        self.minusTwoDegButton.setStyleSheet("background-color: #3E8EDE")
+        self.minusTwoDegButton.resize(118, 40)
+        self.minusTwoDegButton.move(1150,510)
+
+        self.minusTwoDegButton.clicked.connect(self.sendNeg2DegreeSig)
+
+
+
+        ############################### +2 degree
+        self.plusTwoDegButton = QPushButton('+2°', self)
+        self.plusTwoDegButton.setFont(QFont("Futura", 16))
+        self.plusTwoDegButton.setStyleSheet("background-color: #2774AE")
+        self.plusTwoDegButton.resize(118, 40)
+        self.plusTwoDegButton.move(1275,510)
+
+        self.plusTwoDegButton.clicked.connect(self.sendPos2DegreeSig)
+
+
+
+
+        ############################### -3 degree
+        self.minusThreeDegButton = QPushButton('-3°', self)
+        self.minusThreeDegButton.setFont(QFont("Futura", 16))
+        self.minusThreeDegButton.setStyleSheet("background-color: #3E8EDE")
+        self.minusThreeDegButton.resize(118, 40)
+        self.minusThreeDegButton.move(1150,560)
+
+        self.minusThreeDegButton.clicked.connect(self.sendNeg3DegreeSig)
+
+
+
+        ############################### +3 degree
+        self.plusThreeDegButton = QPushButton('+3°', self)
+        self.plusThreeDegButton.setFont(QFont("Futura", 16))
+        self.plusThreeDegButton.setStyleSheet("background-color: #2774AE")
+        self.plusThreeDegButton.resize(118, 40)
+        self.plusThreeDegButton.move(1275,560)
+        
+        self.plusThreeDegButton.clicked.connect(self.sendPos3DegreeSig)
+
+
+
 
         # vehicle control buttons
-        autoLaunchButton = QPushButton('Auto-Launch', self)
-        autoLaunchButton.setFont(QFont("Futura", 16))
-        autoLaunchButton.setStyleSheet("background-color: #7FFF00")
-        autoLaunchButton.resize(245, 55)
-        autoLaunchButton.move(1150,720)
 
-        vehicleLandButton = QPushButton('Land Vehicle', self)
-        vehicleLandButton.setFont(QFont("Futura", 16))
-        vehicleLandButton.setStyleSheet("background-color: #EC5800")
-        vehicleLandButton.resize(245, 55)
-        vehicleLandButton.move(1150,780)
+        ############################### auto launch
+        self.autoLaunchButton = QPushButton('Auto-Launch', self)
+        self.autoLaunchButton.setFont(QFont("Futura", 16))
+        self.autoLaunchButton.setStyleSheet("background-color: #7FFF00")
+        self.autoLaunchButton.resize(245, 55)
+        self.autoLaunchButton.move(1150,720)
+        
+        self.autoLaunchButton.clicked.connect(self.sendautoLaunchSig)
+
+
+        ############################### vheicle land
+        self.vehicleLandButton = QPushButton('Land Vehicle', self)
+        self.vehicleLandButton.setFont(QFont("Futura", 16))
+        self.vehicleLandButton.setStyleSheet("background-color: #EC5800")
+        self.vehicleLandButton.resize(245, 55)
+        self.vehicleLandButton.move(1150,780)
+
+        self.vehicleLandButton.clicked.connect(self.sendvehicleLandSig)
+
+
+        
+
+    # motor buttons
+    def sendHighThrustSig(self):
+        hex_value = 0x36AB
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+
+    def sendIDLESig(self):
+        hex_value = 0x363C
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+
+    def sendShutdownSig(self):
+        hex_value = 0x36DF
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+
+    # camera buttons
+    def sendCamONsig(self):
+        hex_value = 0x12AB
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    def sendCamOFFsig(self):
+        hex_value = 0x123C
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    # calibration buttons
+    def sendCalibAccelSig(self):
+        hex_value = 0x58AB
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    def sendCalibGyroSig(self):
+        hex_value = 0x583C
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    def sendCalibBaroSig(self):
+        hex_value = 0x58EF
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    def sendCalibLidarSig(self):
+        hex_value = 0x58D1
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    # vehicle test buttons
+    def sendtvcTestSig(self):
+        hex_value = 0x66AB
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+
+    def sendMotorTestSig(self):
+        hex_value = 0x663C
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+
+
+
+    # servo buttons
+    def sendLockServSig(self):
+        hex_value = 0x7812
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+
+    def sendUnlockServSig(self):
+        hex_value = 0x7834
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    def sendNeg1DegreeSig(self):
+        hex_value = 0x7846
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+
+    def sendNeg2DegreeSig(self):
+        hex_value = 0x7858
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    def sendNeg3DegreeSig(self):
+        hex_value = 0x7877
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    def sendPos1DegreeSig(self):
+        hex_value = 0x78AB
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+
+    def sendPos2DegreeSig(self):
+        hex_value = 0x78BD
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    def sendPos3DegreeSig(self):
+        hex_value = 0x78FE
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+
+    
+
+    #vehicle controls
+    def sendautoLaunchSig(self):
+        hex_value = 0xFDAB
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    def sendvehicleLandSig(self):
+        hex_value = 0xFD34
+        hex_bytes = bytes([hex_value])
+
+        # Send the hexadecimal value to Arduino
+        ser.write(hex_bytes)
+    
+    
 
 
 
@@ -942,10 +1191,51 @@ class GUI(QWidget):
         # position uncertainity, vel uncertainity, baro alt, baro pressure, baro temp, lidar altitude, pyro 1 state, pyro 2 state,
         # VOT, MET, tvc x+, tvc x-, tvc y+, tvc y-, tvc status, esc throttle, tlm signal, system state, batVolt
         try:
+            self.packetLost = 0
             self.accX, self.accY, self.accZ, self.gyroX, self.gyroY, self.gyroZ, self.velX, self.velY, self.velZ, self.oriX, self.oriY, self.oriZ, self.posX, self.gpsFix, self.gpsSats, self.realPosUnc, self.realVelUnc, self.baroAlt, self.baroPres, self.sysTemp, self.lidarAlt ,self.py1State, self.py2State, self.VOT, self.MET, self.tvcXpos, self.tvcYpos, self.tvcXneg, self.tvcYneg, self.realtvcStatus, self.throttle, self.tlmSig, self.realsysState, self.batVolt  = allData.split(', ')  # type: ignore
         except ValueError:
-            print("Packet Lost")
+            self.packetLost = 1
 ##################################################################### Telemetry Data Update ######################################################################################
+
+    def packetLoss(self):
+        if (self.packetLost != 0):
+            # self.rawTlmBox.setStyleSheet( "background-color: #FAA0A0;"
+            #                         "border-style: solid;"
+            #                         "border-width: 1px;"
+            #                         "border-color: #000000;"
+            #                         "border-radius :5px")
+            
+            self.timeDataBox.setStyleSheet( "background-color: #FAA0A0;"
+                                    "border-style: solid;"
+                                    "border-width: 1px;"
+                                    "border-color: #000000;"
+                                    "border-radius :5px")
+            
+            # self.stateDataBox.setStyleSheet( "background-color: #FAA0A0;"
+            #                         "border-style: solid;"
+            #                         "border-width: 1px;"
+            #                         "border-color: #000000;"
+            #                         "border-radius :5px")
+            
+        else:
+            # self.rawTlmBox.setStyleSheet( "background-color: #90EE90;"
+            #                         "border-style: solid;"
+            #                         "border-width: 1px;"
+            #                         "border-color: #000000;"
+            #                         "border-radius :5px")
+
+            self.timeDataBox.setStyleSheet( "background-color: #90EE90;"
+                                    "border-style: solid;"
+                                    "border-width: 1px;"
+                                    "border-color: #000000;"
+                                    "border-radius :5px")
+            
+            # self.stateDataBox.setStyleSheet( "background-color: #90EE90;"
+            #                         "border-style: solid;"
+            #                         "border-width: 1px;"
+            #                         "border-color: #000000;"
+            #                         "border-radius :5px")
+
 
     def update_plot_data(self):
         # orix plot
@@ -1072,7 +1362,7 @@ class GUI(QWidget):
 ##################################################################### End of GUI Class ######################################################################################
 
 
-ser = serial.Serial('/dev/ttyACM0') # replace with your COM port
+ser = serial.Serial('/dev/ttyACM1') # replace with your COM port
 
 # style, font and colors for all the plots
 pg.setConfigOption('background', 'white')
