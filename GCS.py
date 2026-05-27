@@ -284,7 +284,7 @@ class GUI(QWidget):
 
         UTCLabel = QLabel('IST', self)
         UTCLabel.setFont(QFont('default', 12))
-        UTCLabel.move(140, 98)
+        UTCLabel.move(135, 98)
         UTCLabel.setStyleSheet("background-color: #00FFFFFF")
 
     def TFAC_times(self):
@@ -293,23 +293,23 @@ class GUI(QWidget):
         # on time
         OnTimeLabel = QLabel('VOT:', self) 
         OnTimeLabel.setFont(QFont('default', 12))
-        OnTimeLabel.move(203, 76)
+        OnTimeLabel.move(189, 76)
         OnTimeLabel.setStyleSheet("background-color: #00FFFFFF")
 
-        self.RealOnTime = QLabel('00:00:00', self)
+        self.RealOnTime = QLabel('00:00:00:00', self)
         self.RealOnTime.setFont(QFont('default', 12))
-        self.RealOnTime.move(240, 76)
+        self.RealOnTime.move(229, 76)
         self.RealOnTime.setStyleSheet("background-color: #00FFFFFF")
 
         # flight time
         Flight_TimeLabel = QLabel('MET:', self)
         Flight_TimeLabel.setFont(QFont('default', 12))
-        Flight_TimeLabel.move(200, 98)
+        Flight_TimeLabel.move(189, 98)
         Flight_TimeLabel.setStyleSheet("background-color: #00FFFFFF")
 
-        self.ActualFltTime = QLabel('00:00:00', self)
+        self.ActualFltTime = QLabel('00:00:00:00', self)
         self.ActualFltTime.setFont(QFont('default', 12))
-        self.ActualFltTime.move(240, 98)
+        self.ActualFltTime.move(229, 98)
         self.ActualFltTime.setStyleSheet("background-color: #00FFFFFF")
 
     def tlm_diagnostics(self):
@@ -328,7 +328,7 @@ class GUI(QWidget):
 
         secondLabelWDT = QLabel('s', self) 
         secondLabelWDT.setFont(QFont('default', 12))
-        secondLabelWDT.move(115, 120)
+        secondLabelWDT.move(90, 120)
         secondLabelWDT.setStyleSheet("background-color: #00FFFFFF")
 
         # tlm Rate
@@ -344,7 +344,7 @@ class GUI(QWidget):
 
         hZlabel = QLabel('hZ', self) 
         hZlabel.setFont(QFont('default', 12))
-        hZlabel.move(295, 120)
+        hZlabel.move(278, 120)
         hZlabel.setStyleSheet("background-color: #00FFFFFF")
 
     def TFACevents(self):
@@ -1199,43 +1199,18 @@ class GUI(QWidget):
 
     def packetLoss(self):
         if (self.packetLost != 0):
-            # self.rawTlmBox.setStyleSheet( "background-color: #FAA0A0;"
-            #                         "border-style: solid;"
-            #                         "border-width: 1px;"
-            #                         "border-color: #000000;"
-            #                         "border-radius :5px")
-            
             self.timeDataBox.setStyleSheet( "background-color: #FAA0A0;"
                                     "border-style: solid;"
                                     "border-width: 1px;"
                                     "border-color: #000000;"
                                     "border-radius :5px")
             
-            # self.stateDataBox.setStyleSheet( "background-color: #FAA0A0;"
-            #                         "border-style: solid;"
-            #                         "border-width: 1px;"
-            #                         "border-color: #000000;"
-            #                         "border-radius :5px")
-            
         else:
-            # self.rawTlmBox.setStyleSheet( "background-color: #90EE90;"
-            #                         "border-style: solid;"
-            #                         "border-width: 1px;"
-            #                         "border-color: #000000;"
-            #                         "border-radius :5px")
-
             self.timeDataBox.setStyleSheet( "background-color: #90EE90;"
                                     "border-style: solid;"
                                     "border-width: 1px;"
                                     "border-color: #000000;"
                                     "border-radius :5px")
-            
-            # self.stateDataBox.setStyleSheet( "background-color: #90EE90;"
-            #                         "border-style: solid;"
-            #                         "border-width: 1px;"
-            #                         "border-color: #000000;"
-            #                         "border-radius :5px")
-
 
     def update_plot_data(self):
         # orix plot
@@ -1294,11 +1269,50 @@ class GUI(QWidget):
         current_date = now.strftime("%Y-%m-%d")
         self.actualdate.setText(current_date)
         self.TimeUTC.setText(current_time)
-        self.RealOnTime.setText(str(self.VOT))
-        self.ActualFltTime.setText(str(self.MET))
+
+
+        # on time converting from raw seconds to hour:min:second:millisecond
+        onTimeMins = float(self.VOT)//60
+        onTimeSecs = float(self.VOT) - (onTimeMins * 60)
+
+        if (onTimeSecs < 10):
+            realOnTimeSecs = "0" + str(onTimeSecs)[0:1] + ":" + str(onTimeSecs)[2::]
+        else:
+            realOnTimeSecs = str(onTimeSecs)[0:2] + ":" + str(onTimeSecs)[3::]
+
+
+        if (onTimeMins < 10):
+            realOntime = "00:0" + str(int(onTimeMins)) + ":" + realOnTimeSecs
+        else:
+            realOntime = "00:" + str(onTimeMins) + ":" + realOnTimeSecs
+
+        self.RealOnTime.setText(realOntime)
+
+
+        # flight time converting from raw seconds to hour:min:second:millisecond
+        fltTimeMins = float(self.MET)//60
+        fltTimeSecs = float(self.MET) - (fltTimeMins * 60)
+
+        if (fltTimeSecs < 10):
+            realFltTimeSecs = "0" + str(fltTimeSecs)[0:1] + ":" + str(fltTimeSecs)[2::]
+        else:
+            realFltTimeSecs = str(fltTimeSecs)[0:2] + ":" + str(fltTimeSecs)[3::]
+
+
+        if (fltTimeMins < 10):
+            realFltTime = "00:0" + str(int(fltTimeMins)) + ":" + realFltTimeSecs
+        else:
+            realFltTime = "00:" + str(fltTimeMins) + ":" + realFltTimeSecs
+
+
+        self.ActualFltTime.setText(realFltTime)
+
+
 
         self.watchDogTimer.setText(str(0))
         self.tlmRate.setText(str(5))
+
+        #####################################################################################################################################################################
 
         # state box other stuff
 
@@ -1320,13 +1334,13 @@ class GUI(QWidget):
         
         # all tlm box data
         # aX: aY: aZ: gX: gY: gZ: vX: vY: vZ: SIV: lat: lon: alt:
-        self.imuRawDataPt1.setText('  ' + str(self.accX) + ' \n ' + str(self.accY) + ' \n ' + str(self.accZ) + ' \n ' + str(self.gyroX) + ' \n ' + str(self.gyroY) + ' \n ' + 
+        self.imuRawDataPt1.setText(str(self.accX) + ' \n ' + str(self.accY) + ' \n ' + str(self.accZ) + ' \n ' + str(self.gyroX) + ' \n ' + str(self.gyroY) + ' \n ' + 
                                   str(self.gyroZ) + ' \n ' + str(self.sysTemp) + ' \n ' + str(self.baroAlt) + ' \n ' + str(self.py1State) + ' \n ' +
                                   str(self.gpsFix) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(0))
 
 
         # GPSVelX: GPSVelY: GPSVelZ:
-        self.imuRawDataPt2.setText('  ' + str(self.velX) + ' \n ' + str(self.velY) + ' \n ' + str(self.velZ) + ' \n ' + str(self.oriX) + ' \n ' + str(self.oriY) + ' \n ' + 
+        self.imuRawDataPt2.setText(str(self.velX) + ' \n ' + str(self.velY) + ' \n ' + str(self.velZ) + ' \n ' + str(self.oriX) + ' \n ' + str(self.oriY) + ' \n ' + 
                                   str(self.oriZ) + ' \n ' + str(self.baroPres) + ' \n ' + str(self.lidarAlt) + ' \n ' + str(self.py2State) + ' \n ' +
                                   str(self.gpsSats) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(self.realsysState))
 
