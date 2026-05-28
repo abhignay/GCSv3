@@ -328,23 +328,23 @@ class GUI(QWidget):
 
         secondLabelWDT = QLabel('s', self) 
         secondLabelWDT.setFont(QFont('default', 12))
-        secondLabelWDT.move(90, 120)
+        secondLabelWDT.move(117, 120)
         secondLabelWDT.setStyleSheet("background-color: #00FFFFFF")
 
         # tlm Rate
         tlmRateLabel = QLabel('TLM Rate:', self) 
         tlmRateLabel.setFont(QFont('default', 12))
-        tlmRateLabel.move(180, 120)
+        tlmRateLabel.move(170, 120)
         tlmRateLabel.setStyleSheet("background-color: #00FFFFFF")
 
-        self.tlmRate = QLabel('0.00', self)
+        self.tlmRate = QLabel('00.00', self)
         self.tlmRate.setFont(QFont('default', 12))
-        self.tlmRate.move(257, 120)
+        self.tlmRate.move(247, 120)
         self.tlmRate.setStyleSheet("background-color: #00FFFFFF")
 
         hZlabel = QLabel('hZ', self) 
         hZlabel.setFont(QFont('default', 12))
-        hZlabel.move(278, 120)
+        hZlabel.move(293, 120)
         hZlabel.setStyleSheet("background-color: #00FFFFFF")
 
     def TFACevents(self):
@@ -510,17 +510,17 @@ class GUI(QWidget):
         rawTLMLabel.move(85, 195)
         rawTLMLabel.setStyleSheet("background-color: #00FFFFFF") 
 
-        allTlmDataPt1 = QLabel(' aX: \n aY: \n aZ: \n gX: \n gY: \n gZ: \n bTem: \n bAlt \n py1S: \n gFix: \n pXk: \n pYk: \n pZk: \n batV', self) 
+        allTlmDataPt1 = QLabel(' aX: \n aY: \n aZ: \n gX: \n gY: \n gZ: \n bTem: \n bAlt \n py1S: \n gFix: \n gVelD: \n gAlt: \n pZk: \n batV', self) 
         allTlmDataPt1.setFont(QFont('Futura', 10))
         allTlmDataPt1.move(15, 230)
         allTlmDataPt1.setStyleSheet("background-color: #00FFFFFF")
 
-        self.imuRawDataPt1 = QLabel(' -00.0 \n -00.0 \n -00.0 \n -000.0 \n -000.0 \n -000.0 \n -00.0 \n -00.0 \n 00 \n 00 \n -00.0 \n -00.0 \n -00.0 \n 00.0', self) 
+        self.imuRawDataPt1 = QLabel(' -00.0 \n -00.0 \n -00.0 \n -000.0 \n -000.0 \n -000.0 \n -00.0 \n -00.0 \n 00 \n 00 \n -000.00 \n -000.00 \n -00.00 \n 00.0', self) 
         self.imuRawDataPt1.setFont(QFont('Futura', 10))
         self.imuRawDataPt1.move(62, 230)                                                                                                                                                              
         self.imuRawDataPt1.setStyleSheet("background-color: #00FFFFFF")
 
-        imuRawDatapt1_unitLbl =  QLabel(' mss \n mss \n mss \n rps \n rps \n rps \n °C \n m \n \n dmn \n m \n m \n m \n V', self)
+        imuRawDatapt1_unitLbl =  QLabel(' mss \n mss \n mss \n rps \n rps \n rps \n °C \n m \n \n dmn \n ms \n m \n m \n V', self)
         imuRawDatapt1_unitLbl.setFont(QFont('Futura', 10)) 
         imuRawDatapt1_unitLbl.move(112, 230)
         imuRawDatapt1_unitLbl.setStyleSheet("background-color: #00FFFFFF")
@@ -677,11 +677,6 @@ class GUI(QWidget):
         servoMoveLbl.setFont(QFont('default', 17))
         servoMoveLbl.move(1230, 275)
         servoMoveLbl.setStyleSheet("background-color: #00FFFFFF")
-
-        # self.servoLockedState = QLabel('WARNING: Servos Unlocked', self) 
-        # self.servoLockedState.setFont(QFont('default', 14))
-        # self.servoLockedState.move(1150, 308)
-        # self.servoLockedState.setStyleSheet("background-color: #00FFFFFF")
 
         vehicleLaunchLabel = QLabel('Vehicle Control', self) 
         vehicleLaunchLabel.setFont(QFont('default', 17))
@@ -1118,20 +1113,20 @@ class GUI(QWidget):
 
         self.throttle_line = self.throttle_Graph.plot(time, self.throttleVal)
 
-        # gyroscope plots
-        self.gyros_graph = pg.PlotWidget(self)
-        self.gyros_graph.setGeometry(7, 835, 312, 165)
-        self.gyros_graph.setTitle('Gyros', size="10pt")
-        self.gyros_graph.setLabel('left', 'rad/s', **styles)
-        self.gyros_graph.setLabel('bottom', 'Time (sec)', **styles)
+        # acceleration plots
+        self.accel_graph = pg.PlotWidget(self)
+        self.accel_graph.setGeometry(7, 835, 312, 165)
+        self.accel_graph.setTitle('Accel', size="10pt")
+        self.accel_graph.setLabel('left', 'm/s^2', **styles)
+        self.accel_graph.setLabel('bottom', 'Time (sec)', **styles)
 
-        self.gXVal = [0 for _ in range(100)]
-        self.gYVal = [0 for _ in range(100)]
-        self.gZVal = [0 for _ in range(100)]
+        self.accXVal = [0 for _ in range(100)]
+        self.accYVal = [0 for _ in range(100)]
+        self.accZVal = [0 for _ in range(100)]
 
-        self.gXLine = self.gyros_graph.plot(time, self.gXVal, pen='r')
-        self.gYLine = self.gyros_graph.plot(time, self.gYVal, pen='b')
-        self.gZLine = self.gyros_graph.plot(time, self.gZVal, pen='g')
+        self.aXLine = self.accel_graph.plot(time, self.accXVal, pen='r')
+        self.aYLine = self.accel_graph.plot(time, self.accYVal, pen='b')
+        self.aZLine = self.accel_graph.plot(time, self.accZVal, pen='g')
 
         # vel plots
         self.velGraph = pg.PlotWidget(self)
@@ -1169,12 +1164,13 @@ class GUI(QWidget):
         # your data should be printed to the serial monitor in this order (separated by comma and a space i.e. -  ", "):
         # acc X, acc Y, acc Z, gyro X, gyro Y, gyro Z, vel x, vel y, vel z, ori x, ori y, ori z, position x, gps fix, gps siv, 
         # position uncertainity, vel uncertainity, baro alt, baro pressure, baro temp, lidar altitude, pyro 1 state, pyro 2 state,
-        # VOT, MET, tvc x+, tvc x-, tvc y+, tvc y-, tvc status, esc throttle, tlm signal, system state, batVolt
+        # VOT, MET, tvc x+, tvc x-, tvc y+, tvc y-, tvc status, esc throttle, tlm signal, system state, batVolt, gnss Vel D, gnss Alt
         try:
             self.packetLost = 0
-            self.accX, self.accY, self.accZ, self.gyroX, self.gyroY, self.gyroZ, self.velX, self.velY, self.velZ, self.oriX, self.oriY, self.oriZ, self.posX, self.gpsFix, self.gpsSats, self.realPosUnc, self.realVelUnc, self.baroAlt, self.baroPres, self.sysTemp, self.lidarAlt ,self.py1State, self.py2State, self.VOT, self.MET, self.tvcXpos, self.tvcYpos, self.tvcXneg, self.tvcYneg, self.realtvcStatus, self.throttle, self.tlmSig, self.realsysState, self.realbatVolt  = allData.split(', ')  # type: ignore
+            self.accX, self.accY, self.accZ, self.gyroX, self.gyroY, self.gyroZ, self.velX, self.velY, self.velZ, self.oriX, self.oriY, self.oriZ, self.posX, self.gpsFix, self.gpsSats, self.realPosUnc, self.realVelUnc, self.baroAlt, self.baroPres, self.sysTemp, self.lidarAlt ,self.py1State, self.py2State, self.VOT, self.MET, self.tvcXpos, self.tvcYpos, self.tvcXneg, self.tvcYneg, self.realtvcStatus, self.throttle, self.tlmSig, self.realsysState, self.realbatVolt, self.realGNSSVel, self.realGNSSAlt, self.WDT, self.realRate  = allData.split(', ')  # type: ignore
         except ValueError:
             self.packetLost = 1
+            self.WDT = allData
 ##################################################################### Telemetry Data Update ######################################################################################
 
     def packetLoss(self):
@@ -1219,17 +1215,17 @@ class GUI(QWidget):
         self.throttle_line.setData(self.throttleVal)  # Update the data.
 
         # gyro plot
-        self.gXVal = self.gXVal[1:]  # type: ignore # Remove the first
-        self.gXVal.append(float(self.gyroX))  # type: ignore
-        self.gXLine.setData(self.gXVal)  # Update the data.
+        self.accXVal = self.accXVal[1:]  # type: ignore # Remove the first
+        self.accXVal.append(float(self.accX))  # type: ignore
+        self.aXLine.setData(self.accXVal)  # Update the data.
 
-        self.gYVal = self.gYVal[1:]  # type: ignore # Remove the first
-        self.gYVal.append(float(self.gyroY))  # type: ignore
-        self.gYLine.setData(self.gYVal)  # Update the data.
+        self.accYVal = self.accYVal[1:]  # type: ignore # Remove the first
+        self.accYVal.append(float(self.accY))  # type: ignore
+        self.aYLine.setData(self.accYVal)  # Update the data.
 
-        self.gZVal = self.gZVal[1:]  # type: ignore # Remove the first
-        self.gZVal.append(float(self.gyroZ))  # type: ignore
-        self.gZLine.setData(self.gZVal)  # Update the data.
+        self.accZVal = self.accZVal[1:]  # type: ignore # Remove the first
+        self.accZVal.append(float(self.accZ))  # type: ignore
+        self.aZLine.setData(self.accZVal)  # Update the data.
 
         # velocity plot
         self.velVal = self.velVal[1:]  # type: ignore # Remove the first
@@ -1289,8 +1285,8 @@ class GUI(QWidget):
 
 
 
-        self.watchDogTimer.setText(str(0))
-        self.tlmRate.setText(str(5))
+        self.watchDogTimer.setText(str(self.WDT))
+        self.tlmRate.setText(str(self.realRate))
 
         #####################################################################################################################################################################
 
@@ -1316,7 +1312,7 @@ class GUI(QWidget):
         # aX: aY: aZ: gX: gY: gZ: vX: vY: vZ: SIV: lat: lon: alt:
         self.imuRawDataPt1.setText(str(self.accX) + ' \n ' + str(self.accY) + ' \n ' + str(self.accZ) + ' \n ' + str(self.gyroX) + ' \n ' + str(self.gyroY) + ' \n ' + 
                                   str(self.gyroZ) + ' \n ' + str(self.sysTemp) + ' \n ' + str(self.baroAlt) + ' \n ' + str(self.py1State) + ' \n ' +
-                                  str(self.gpsFix) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(self.realbatVolt))
+                                  str(self.gpsFix) + ' \n ' + str(self.realGNSSVel) + ' \n ' + str(self.realGNSSAlt) + ' \n ' + str(0) + ' \n ' + str(self.realbatVolt))
 
 
         # GPSVelX: GPSVelY: GPSVelZ:
@@ -1359,7 +1355,7 @@ class GUI(QWidget):
 ##################################################################### End of GUI Class ######################################################################################
 
 
-ser = serial.Serial('/dev/ttyACM0') # replace with your COM port
+ser = serial.Serial('/dev/ttyACM1') # replace with your COM port
 
 # style, font and colors for all the plots
 pg.setConfigOption('background', 'white')
@@ -1368,6 +1364,8 @@ styles = {'color':'black', 'font-size':'12px'}
 
 app = QApplication(sys.argv)
 window = GUI()
+
+window.setWindowIcon(QIcon('/home/abhiy/Documents/Code/GCSv3/logo.png'))
 window.show()
 
 sys.exit(app.exec_())
