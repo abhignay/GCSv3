@@ -364,7 +364,7 @@ class GUI(QWidget):
         self.senScalib = QLabel('Incomplete', self) 
         self.senScalib.setFont(QFont('default', 12))
         self.senScalib.move(1825, 260)
-        self.senScalib.setStyleSheet("background-color: #00FFFFFF")
+        self.senScalib.setStyleSheet("color: red;" "background-color: #00FFFFFF")
 
         # vane deflection  stuuff
         vaneDeflLLbl = QLabel('1         Vane Test:', self) 
@@ -375,7 +375,7 @@ class GUI(QWidget):
         self.vandeDefl = QLabel('Incomplete', self) 
         self.vandeDefl.setFont(QFont('default', 12))
         self.vandeDefl.move(1825, 290)
-        self.vandeDefl.setStyleSheet("background-color: #00FFFFFF")
+        self.vandeDefl.setStyleSheet("color: red;" "background-color: #00FFFFFF")
 
         # iDLE  stuuff
         idleLbl = QLabel('2  Waiting for launch:', self) 
@@ -386,7 +386,7 @@ class GUI(QWidget):
         self.idleLbl = QLabel('Incomplete', self) 
         self.idleLbl.setFont(QFont('default', 12))
         self.idleLbl.move(1825, 320)
-        self.idleLbl.setStyleSheet("background-color: #00FFFFFF")
+        self.idleLbl.setStyleSheet("color: red;" "background-color: #00FFFFFF")
 
         # liftoff  stuuff
         liftoffLbl = QLabel('3             Liftoff:', self) 
@@ -397,7 +397,7 @@ class GUI(QWidget):
         self.liftoff = QLabel('Incomplete', self) 
         self.liftoff.setFont(QFont('default', 12))
         self.liftoff.move(1825, 350)
-        self.liftoff.setStyleSheet("background-color: #00FFFFFF")
+        self.liftoff.setStyleSheet("color: red;" "background-color: #00FFFFFF")
 
         # hovering  stuuff
         hoveringLbl = QLabel('4           Hovering:', self) 
@@ -408,7 +408,7 @@ class GUI(QWidget):
         self.hovering = QLabel('Incomplete', self) 
         self.hovering.setFont(QFont('default', 12))
         self.hovering.move(1825, 380)
-        self.hovering.setStyleSheet("background-color: #00FFFFFF")
+        self.hovering.setStyleSheet("color: red;" "background-color: #00FFFFFF")
 
         # divert  stuuff
         hoveringLbl = QLabel('5             Divert:', self) 
@@ -419,7 +419,7 @@ class GUI(QWidget):
         self.hovering = QLabel('Incomplete', self) 
         self.hovering.setFont(QFont('default', 12))
         self.hovering.move(1825, 410)
-        self.hovering.setStyleSheet("background-color: #00FFFFFF")
+        self.hovering.setStyleSheet("color: red;" "background-color: #00FFFFFF")
 
         # landing  stuuff
         autoLandLbl = QLabel('6          Auto Land:', self) 
@@ -430,7 +430,7 @@ class GUI(QWidget):
         self.autoLand = QLabel('Incomplete', self) 
         self.autoLand.setFont(QFont('default', 12))
         self.autoLand.move(1825, 440)
-        self.autoLand.setStyleSheet("background-color: #00FFFFFF")
+        self.autoLand.setStyleSheet("color: red;" "background-color: #00FFFFFF")
 
         # data Dump  stuuff
         dumpDataLbl = QLabel('7        Data Dump:', self) 
@@ -441,7 +441,7 @@ class GUI(QWidget):
         self.dumpData = QLabel('Incomplete', self) 
         self.dumpData.setFont(QFont('default', 12))
         self.dumpData.move(1825, 470)
-        self.dumpData.setStyleSheet("background-color: #00FFFFFF")
+        self.dumpData.setStyleSheet("color: red;" "background-color: #00FFFFFF")
 
     def tvcData(self):
 
@@ -567,14 +567,14 @@ class GUI(QWidget):
         batVoltlbl.move(1670, 113)
         batVoltlbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.batVolt = QLabel("00.0", self)
+        self.batVolt = QLabel("00.00", self)
         self.batVolt.setFont(QFont('default', 11))
         self.batVolt.move(1730, 113)
         self.batVolt.setStyleSheet("background-color: #00FFFFFF")
 
         voltageUnitlbl = QLabel('V', self) 
         voltageUnitlbl.setFont(QFont('default', 11))
-        voltageUnitlbl.move(1764, 113)
+        voltageUnitlbl.move(1770, 113)
         voltageUnitlbl.setStyleSheet("background-color: #00FFFFFF")
 
         tempLbl = QLabel('Temp:', self) 
@@ -807,9 +807,6 @@ class GUI(QWidget):
         self.lockServoButton.setStyleSheet("background-color: #7FFF00")
         self.lockServoButton.resize(245, 55)
         self.lockServoButton.move(1150,340)
-
-        self.lockServoButton.clicked.connect(self.sendLockServSig)
-
         
         ############################### unlock servo
         self.unlockServoButton = QPushButton('Unlock Servos', self)
@@ -817,9 +814,6 @@ class GUI(QWidget):
         self.unlockServoButton.setStyleSheet("background-color: #EC5800")
         self.unlockServoButton.resize(245, 55)
         self.unlockServoButton.move(1150,400)
-
-        self.unlockServoButton.clicked.connect(self.sendUnlockServSig)
-
 
         ############################### -1 degree
         self.minusOneDegButton = QPushButton('-1°', self)
@@ -915,21 +909,21 @@ class GUI(QWidget):
 
     # motor buttons
     def sendHighThrustSig(self):
-        hex_value = 0x36AB
+        hex_value = 0x36
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
 
     def sendIDLESig(self):
-        hex_value = 0x363C
+        hex_value = 0x33
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
 
     def sendShutdownSig(self):
-        hex_value = 0x36DF
+        hex_value = 0x3D
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
@@ -937,14 +931,14 @@ class GUI(QWidget):
 
     # camera buttons
     def sendCamONsig(self):
-        hex_value = 0x12AB
+        hex_value = 0x1B
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
     
     def sendCamOFFsig(self):
-        hex_value = 0x123C
+        hex_value = 0x12
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
@@ -952,28 +946,28 @@ class GUI(QWidget):
     
     # calibration buttons
     def sendCalibAccelSig(self):
-        hex_value = 0x58AB
+        hex_value = 0x58
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
     
     def sendCalibGyroSig(self):
-        hex_value = 0x583C
+        hex_value = 0x53
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
     
     def sendCalibBaroSig(self):
-        hex_value = 0x58EF
+        hex_value = 0x5F
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
     
     def sendCalibLidarSig(self):
-        hex_value = 0x58D1
+        hex_value = 0x51
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
@@ -981,14 +975,14 @@ class GUI(QWidget):
     
     # vehicle test buttons
     def sendtvcTestSig(self):
-        hex_value = 0x66AB
+        hex_value = 0x66
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
 
     def sendMotorTestSig(self):
-        hex_value = 0x663C
+        hex_value = 0x6C
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
@@ -997,57 +991,43 @@ class GUI(QWidget):
 
 
     # servo buttons
-    def sendLockServSig(self):
-        hex_value = 0x7812
-        hex_bytes = bytes([hex_value])
-
-        # Send the hexadecimal value to Arduino
-        ser.write(hex_bytes)
-
-    def sendUnlockServSig(self):
-        hex_value = 0x7834
-        hex_bytes = bytes([hex_value])
-
-        # Send the hexadecimal value to Arduino
-        ser.write(hex_bytes)
-    
     def sendNeg1DegreeSig(self):
-        hex_value = 0x7846
+        hex_value = 0x76
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
 
     def sendNeg2DegreeSig(self):
-        hex_value = 0x7858
+        hex_value = 0x75
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
     
     def sendNeg3DegreeSig(self):
-        hex_value = 0x7877
+        hex_value = 0x7A
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
     
     def sendPos1DegreeSig(self):
-        hex_value = 0x78AB
+        hex_value = 0x7B
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
 
     def sendPos2DegreeSig(self):
-        hex_value = 0x78BD
+        hex_value = 0x7D
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
     
     def sendPos3DegreeSig(self):
-        hex_value = 0x78FE
+        hex_value = 0x7F
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
@@ -1057,14 +1037,14 @@ class GUI(QWidget):
 
     #vehicle controls
     def sendautoLaunchSig(self):
-        hex_value = 0xFDAB
+        hex_value = 0xFD
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
     
     def sendvehicleLandSig(self):
-        hex_value = 0xFD34
+        hex_value = 0xF4
         hex_bytes = bytes([hex_value])
 
         # Send the hexadecimal value to Arduino
@@ -1192,7 +1172,7 @@ class GUI(QWidget):
         # VOT, MET, tvc x+, tvc x-, tvc y+, tvc y-, tvc status, esc throttle, tlm signal, system state, batVolt
         try:
             self.packetLost = 0
-            self.accX, self.accY, self.accZ, self.gyroX, self.gyroY, self.gyroZ, self.velX, self.velY, self.velZ, self.oriX, self.oriY, self.oriZ, self.posX, self.gpsFix, self.gpsSats, self.realPosUnc, self.realVelUnc, self.baroAlt, self.baroPres, self.sysTemp, self.lidarAlt ,self.py1State, self.py2State, self.VOT, self.MET, self.tvcXpos, self.tvcYpos, self.tvcXneg, self.tvcYneg, self.realtvcStatus, self.throttle, self.tlmSig, self.realsysState, self.batVolt  = allData.split(', ')  # type: ignore
+            self.accX, self.accY, self.accZ, self.gyroX, self.gyroY, self.gyroZ, self.velX, self.velY, self.velZ, self.oriX, self.oriY, self.oriZ, self.posX, self.gpsFix, self.gpsSats, self.realPosUnc, self.realVelUnc, self.baroAlt, self.baroPres, self.sysTemp, self.lidarAlt ,self.py1State, self.py2State, self.VOT, self.MET, self.tvcXpos, self.tvcYpos, self.tvcXneg, self.tvcYneg, self.realtvcStatus, self.throttle, self.tlmSig, self.realsysState, self.realbatVolt  = allData.split(', ')  # type: ignore
         except ValueError:
             self.packetLost = 1
 ##################################################################### Telemetry Data Update ######################################################################################
@@ -1230,7 +1210,7 @@ class GUI(QWidget):
 
         # altitude plot
         self.alt_val = self.alt_val[1:]  # type: ignore # Remove the first
-        self.alt_val.append(float(self.baroAlt))  # type: ignore
+        self.alt_val.append(float(self.lidarAlt))  # type: ignore
         self.altitue_graphLine.setData(self.alt_val)  # Update the data.
 
         # throttle plot
@@ -1284,7 +1264,7 @@ class GUI(QWidget):
         if (onTimeMins < 10):
             realOntime = "00:0" + str(int(onTimeMins)) + ":" + realOnTimeSecs
         else:
-            realOntime = "00:" + str(onTimeMins) + ":" + realOnTimeSecs
+            realOntime = "00:" + str(int(onTimeMins)) + ":" + realOnTimeSecs
 
         self.RealOnTime.setText(realOntime)
 
@@ -1317,7 +1297,7 @@ class GUI(QWidget):
         # state box other stuff
 
         self.state.setText(str(self.realsysState))
-        # self.batVolt.setText(str(self.realbatVolt))
+        self.batVolt.setText(str(self.realbatVolt))
         self.Temp.setText(str(self.sysTemp))
         self.tlmSignal.setText(str(self.tlmSig))
         self.sats.setText(str(self.gpsSats))
@@ -1336,7 +1316,7 @@ class GUI(QWidget):
         # aX: aY: aZ: gX: gY: gZ: vX: vY: vZ: SIV: lat: lon: alt:
         self.imuRawDataPt1.setText(str(self.accX) + ' \n ' + str(self.accY) + ' \n ' + str(self.accZ) + ' \n ' + str(self.gyroX) + ' \n ' + str(self.gyroY) + ' \n ' + 
                                   str(self.gyroZ) + ' \n ' + str(self.sysTemp) + ' \n ' + str(self.baroAlt) + ' \n ' + str(self.py1State) + ' \n ' +
-                                  str(self.gpsFix) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(0))
+                                  str(self.gpsFix) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(0) + ' \n ' + str(self.realbatVolt))
 
 
         # GPSVelX: GPSVelY: GPSVelZ:
@@ -1356,6 +1336,9 @@ class GUI(QWidget):
         elif (int(self.realsysState) == 1):
             statestr = "IDLE"
             color = "#90EE90" # green
+
+            self.senScalib.setText('Complete')
+            self.senScalib.setStyleSheet("color: green;" "background-color: #00FFFFFF")
         elif (int(self.realsysState) == 2):
             statestr = "ASCENT"
             color =  "#ADD8E6" # light blue
@@ -1376,7 +1359,7 @@ class GUI(QWidget):
 ##################################################################### End of GUI Class ######################################################################################
 
 
-ser = serial.Serial('/dev/ttyACM1') # replace with your COM port
+ser = serial.Serial('/dev/ttyACM0') # replace with your COM port
 
 # style, font and colors for all the plots
 pg.setConfigOption('background', 'white')
