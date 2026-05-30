@@ -520,7 +520,7 @@ class GUI(QWidget):
         self.imuRawDataPt1.move(62, 230)                                                                                                                                                              
         self.imuRawDataPt1.setStyleSheet("background-color: #00FFFFFF")
 
-        imuRawDatapt1_unitLbl =  QLabel(' mss \n mss \n mss \n rps \n rps \n rps \n °C \n m \n \n dmn \n ms \n m \n m \n V', self)
+        imuRawDatapt1_unitLbl =  QLabel(' mss \n mss \n mss \n deg/s \n deg/s \n deg/s \n °C \n m \n \n dmn \n ms \n m \n m \n V', self)
         imuRawDatapt1_unitLbl.setFont(QFont('Futura', 10)) 
         imuRawDatapt1_unitLbl.move(112, 230)
         imuRawDatapt1_unitLbl.setStyleSheet("background-color: #00FFFFFF")
@@ -757,13 +757,13 @@ class GUI(QWidget):
         self.calibGyroButton.clicked.connect(self.sendCalibGyroSig)
 
         # baro calib
-        self.calibBaroButton = QPushButton('Calibrate Baro', self)
-        self.calibBaroButton.setFont(QFont("Futura", 16))
-        self.calibBaroButton.setStyleSheet("background-color: #00BFFF")
-        self.calibBaroButton.resize(245, 45)
-        self.calibBaroButton.move(878,445)
+        self.calibOriButton = QPushButton('Calibrate Ori', self)
+        self.calibOriButton.setFont(QFont("Futura", 16))
+        self.calibOriButton.setStyleSheet("background-color: #00BFFF")
+        self.calibOriButton.resize(245, 45)
+        self.calibOriButton.move(878,445)
 
-        self.calibBaroButton.clicked.connect(self.sendCalibBaroSig)
+        self.calibOriButton.clicked.connect(self.sendCalibOriSig)
 
         # lidar calib
         self.calibLidarButton = QPushButton('Calibrate LiDAR', self)
@@ -954,7 +954,7 @@ class GUI(QWidget):
         # Send the hexadecimal value to Arduino
         ser.write(hex_bytes)
     
-    def sendCalibBaroSig(self):
+    def sendCalibOriSig(self):
         hex_value = 0x5F
         hex_bytes = bytes([hex_value])
 
@@ -1355,7 +1355,7 @@ class GUI(QWidget):
 ##################################################################### End of GUI Class ######################################################################################
 
 
-ser = serial.Serial('/dev/ttyACM1') # replace with your COM port
+ser = serial.Serial('/dev/ttyACM0') # replace with your COM port
 
 # style, font and colors for all the plots
 pg.setConfigOption('background', 'white')
@@ -1364,8 +1364,5 @@ styles = {'color':'black', 'font-size':'12px'}
 
 app = QApplication(sys.argv)
 window = GUI()
-
-window.setWindowIcon(QIcon('/home/abhiy/Documents/Code/GCSv3/logo.png'))
-window.show()
 
 sys.exit(app.exec_())
