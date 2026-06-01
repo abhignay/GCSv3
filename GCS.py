@@ -411,15 +411,15 @@ class GUI(QWidget):
         self.hovering.setStyleSheet("color: red;" "background-color: #00FFFFFF")
 
         # divert  stuuff
-        hoveringLbl = QLabel('5             Divert:', self) 
-        hoveringLbl.setFont(QFont('default', 12))
-        hoveringLbl.move(1665, 410)
-        hoveringLbl.setStyleSheet("background-color: #00FFFFFF")
+        divertLbl = QLabel('5             Divert:', self) 
+        divertLbl.setFont(QFont('default', 12))
+        divertLbl.move(1665, 410)
+        divertLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        self.hovering = QLabel('Incomplete', self) 
-        self.hovering.setFont(QFont('default', 12))
-        self.hovering.move(1825, 410)
-        self.hovering.setStyleSheet("color: red;" "background-color: #00FFFFFF")
+        self.diverting = QLabel('Incomplete', self) 
+        self.diverting.setFont(QFont('default', 12))
+        self.diverting.move(1825, 410)
+        self.diverting.setStyleSheet("color: red;" "background-color: #00FFFFFF")
 
         # landing  stuuff
         autoLandLbl = QLabel('6          Auto Land:', self) 
@@ -1302,7 +1302,11 @@ class GUI(QWidget):
 
         # vane box stuff
 
-        self.tvcStatus.setText(str(self.realtvcStatus))
+        if (self.realtvcStatus == 0):
+            self.tvcStatus.setText(str("Inactive"))
+        else:
+            self.tvcStatus.setText(str("Active"))
+
         self.xposVal.setText(str(self.tvcXpos))
         self.xnegVal.setText(str(self.tvcXneg))
         self.yposVal.setText(str(self.tvcYpos))
@@ -1329,21 +1333,57 @@ class GUI(QWidget):
         if (int(self.realsysState) == 0):
             statestr = "INIT"
             color = "#FFC0CB" # hot pink
+
         elif (int(self.realsysState) == 1):
             statestr = "IDLE"
             color = "#90EE90" # green
 
+
+            # vane deflection and sensor calib is complete at this stage
             self.senScalib.setText('Complete')
             self.senScalib.setStyleSheet("color: green;" "background-color: #00FFFFFF")
+
+            self.vandeDefl.setText('Complete')
+            self.vandeDefl.setStyleSheet("color: green;" "background-color: #00FFFFFF")
+
         elif (int(self.realsysState) == 2):
-            statestr = "ASCENT"
+            statestr = "TAKEOFF"
             color =  "#ADD8E6" # light blue
+
+            # no longer waiting for launch
+            self.idleLbl.setText('Complete')
+            self.idleLbl.setStyleSheet("color: green;" "background-color: #00FFFFFF")
+
         elif (int(self.realsysState) == 3):
-            statestr = "DESCENT"
+            statestr = "HOVER"
             color = "#FFC933" # yellow
-        elif (int(self.realsysState) == 4 or int(self.realsysState) == 5):
+
+            self.liftoff.setText('Complete')
+            self.liftoff.setStyleSheet("color: green;" "background-color: #00FFFFFF")
+
+        elif (int(self.realsysState) == 4):
+            statestr = "DESCENT"
+            color = "#64EDD2" # teal
+
+            self.hovering.setText('Complete')
+            self.hovering.setStyleSheet("color: green;" "background-color: #00FFFFFF")
+
+            self.diverting.setText('Complete')
+            self.diverting.setStyleSheet("color: green;" "background-color: #00FFFFFF")
+
+        elif (int(self.realsysState) == 5):
             statestr = "LANDED"
             color = "#64EDD2" # teal
+
+            self.autoLand.setText('Complete')
+            self.autoLand.setStyleSheet("color: green;" "background-color: #00FFFFFF")
+        
+        elif (int(self.realsysState) == 6):
+            statestr = "FLIGHT COMPLETE"
+            color = "#64EDD2" # teal
+
+            self.dumpData.setText('Complete')
+            self.dumpData.setStyleSheet("color: green;" "background-color: #00FFFFFF")
 
         self.sysState.setText(statestr) 
         self.sysState.setStyleSheet( "background-color:" + color + ";"
@@ -1355,7 +1395,7 @@ class GUI(QWidget):
 ##################################################################### End of GUI Class ######################################################################################
 
 
-ser = serial.Serial('/dev/ttyACM0') # replace with your COM port
+ser = serial.Serial('/dev/ttyACM1') # replace with your COM port
 
 # style, font and colors for all the plots
 pg.setConfigOption('background', 'white')
