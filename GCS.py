@@ -1095,7 +1095,7 @@ class GUI(QWidget):
         self.altitudeGraph = pg.PlotWidget(self)
         self.altitudeGraph.setGeometry(1330, 11, 305, 165)
         self.altitudeGraph.setTitle('Altitude', size="10pt")
-        self.altitudeGraph.setLabel('left', 'm (AGL)', **styles)
+        self.altitudeGraph.setLabel('left', 'cm (AGL)', **styles)
         self.altitudeGraph.setLabel('bottom', 'Time (sec)', **styles)
 
         self.alt_val = [0 for x in range(100)]# type: ignore
@@ -1395,7 +1395,7 @@ class GUI(QWidget):
 ##################################################################### End of GUI Class ######################################################################################
 
 
-ser = serial.Serial('/dev/ttyACM1') # replace with your COM port
+ser = serial.Serial('/dev/ttyACM0') # replace with your COM port
 
 # style, font and colors for all the plots
 pg.setConfigOption('background', 'white')
