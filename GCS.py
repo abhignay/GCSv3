@@ -1362,6 +1362,10 @@ class GUI(QWidget):
             self.liftoff.setStyleSheet("color: green;" "background-color: #00FFFFFF")
 
         elif (int(self.realsysState) == 4):
+            statestr = "ABORT" 
+            color = "#924646" # red
+
+        elif (int(self.realsysState) == 5):
             statestr = "DESCENT"
             color = "#64EDD2" # teal
 
@@ -1371,14 +1375,14 @@ class GUI(QWidget):
             self.diverting.setText('Complete')
             self.diverting.setStyleSheet("color: green;" "background-color: #00FFFFFF")
 
-        elif (int(self.realsysState) == 5):
+        elif (int(self.realsysState) == 6):
             statestr = "LANDED"
             color = "#64EDD2" # teal
 
             self.autoLand.setText('Complete')
             self.autoLand.setStyleSheet("color: green;" "background-color: #00FFFFFF")
         
-        elif (int(self.realsysState) == 6):
+        elif (int(self.realsysState) == 7):
             statestr = "FLIGHT COMPLETE"
             color = "#64EDD2" # teal
 
