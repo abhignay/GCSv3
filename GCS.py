@@ -1347,29 +1347,33 @@ class GUI(QWidget):
             self.vandeDefl.setStyleSheet("color: green;" "background-color: #00FFFFFF")
 
         elif (int(self.realsysState) == 2):
-            statestr = "TAKEOFF"
-            color =  "#ADD8E6" # light blue
+            statestr = "MOTOR INIT"
+            color =  "#C3E6AD" # some green idk
 
             # no longer waiting for launch
             self.idleLbl.setText('Complete')
             self.idleLbl.setStyleSheet("color: green;" "background-color: #00FFFFFF")
 
         elif (int(self.realsysState) == 3):
+            statestr = "TAKEOFF"
+            color =  "#ADD8E6" # light blue
+
+        elif (int(self.realsysState) == 4):
             statestr = "HOVER"
             color = "#FFC933" # yellow
 
-        elif (int(self.realsysState) == 4):
+        elif (int(self.realsysState) == 5):
             statestr = "ABORT" 
             color = "#924646" # red
 
-        elif (int(self.realsysState) == 5):
+        elif (int(self.realsysState) == 6):
             statestr = "HOVER END"
             color = "#69BBEA" # yellow
 
             self.liftoff.setText('Complete')
             self.liftoff.setStyleSheet("color: green;" "background-color: #00FFFFFF")
 
-        elif (int(self.realsysState) == 6):
+        elif (int(self.realsysState) == 7):
             statestr = "DESCENT"
             color = "#64EDD2" # teal
 
@@ -1379,14 +1383,14 @@ class GUI(QWidget):
             self.diverting.setText('Complete')
             self.diverting.setStyleSheet("color: green;" "background-color: #00FFFFFF")
 
-        elif (int(self.realsysState) == 7):
+        elif (int(self.realsysState) == 8):
             statestr = "LANDED"
             color = "#64EDD2" # teal
 
             self.autoLand.setText('Complete')
             self.autoLand.setStyleSheet("color: green;" "background-color: #00FFFFFF")
         
-        elif (int(self.realsysState) == 8):
+        elif (int(self.realsysState) == 9):
             statestr = "FLIGHT COMPLETE"
             color = "#64EDD2" # teal
 
