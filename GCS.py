@@ -592,7 +592,7 @@ class GUI(QWidget):
         tempunitLbl.move(1757, 136)
         tempunitLbl.setStyleSheet("background-color: #00FFFFFF")
 
-        vehMass = QLabel('Mass: 1.4kg', self) 
+        vehMass = QLabel('Mass: 1.7kg', self) 
         vehMass.setFont(QFont('default', 11))
         vehMass.move(1670, 159)
         vehMass.setStyleSheet("background-color: #00FFFFFF")
