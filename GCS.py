@@ -1407,7 +1407,7 @@ class GUI(QWidget):
 ##################################################################### End of GUI Class ######################################################################################
 
 
-ser = serial.Serial('/dev/ttyACM0') # replace with your COM port
+ser = serial.Serial('COM6') # replace with your COM port
 
 # style, font and colors for all the plots
 pg.setConfigOption('background', 'white')
